@@ -8,7 +8,7 @@ const grupo = "GRUPO 04";
 // Informe os nomes completos dos integrantes:
 const integrantes = [
   "Juliett de Medeiros Correia Figueiredo",
-  "Nome completo do aluno 2",
+  "Linderval Moura Matias",
   "Nome completo do aluno 3"
 ];
 
@@ -82,4 +82,38 @@ describe("Função solicitar cartão", () => {
       expect(consultarInadimplencia).toHaveBeenCalledWith("12345678900");
     });
   });
+
+  // ==========================================
+  // 3. B. Consulta de inadimplência (Linderval)
+  describe("consulta de inadimplência", () => {
+    test("nega a solicitação quando o cliente é inadimplente", () => {
+      consultarInadimplencia.mockReturnValue(true);
+
+      const resultado = solicitarCartao("Ana Silva", 30, "12345678900", 3000);
+
+      expect(resultado.modalidade).toBe("Não aprovado");
+      expect(resultado.limite).toBe(0);
+    });
+
+    test("encaminha o CPF informado corretamente para a consulta", () => {
+      consultarInadimplencia.mockReturnValue(false);
+
+      solicitarCartao("Ana Silva", 30, "98765432100", 3000);
+
+      expect(consultarInadimplencia).toHaveBeenCalledTimes(1);
+      expect(consultarInadimplencia).toHaveBeenCalledWith("98765432100");
+    });
+
+    test("impede aprovação mesmo com renda para cartão Premium", () => {
+      consultarInadimplencia.mockReturnValue(true);
+
+      const resultado = solicitarCartao("Ana Silva", 35, "11122233344", 8000);
+
+      expect(consultarInadimplencia).toHaveBeenCalledWith("11122233344");
+      expect(resultado.modalidade).toBe("Não aprovado");
+      expect(resultado.limite).toBe(0);
+    });
+  });
+  // ==========================================
+  
 });
