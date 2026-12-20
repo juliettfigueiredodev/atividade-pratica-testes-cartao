@@ -10,7 +10,9 @@ const integrantes = [
   'Juliett de Medeiros Correia Figueiredo',
   'Linderval Moura Matias',
   'Andre Felipe Silva Torres',
-  'Alana Maria Brito Lucas'
+  'Alana Maria Brito Lucas',
+  'Juan Carlos Oliveira da Costa',
+  'Francisco Eduardo da Silva'
 ];
 
 console.log(`Executando testes do ${grupo}`);
