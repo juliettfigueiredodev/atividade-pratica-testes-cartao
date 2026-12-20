@@ -9,7 +9,7 @@ const grupo = "GRUPO 04";
 const integrantes = [
   "Juliett de Medeiros Correia Figueiredo",
   "Linderval Moura Matias",
-  "Nome completo do aluno 3"
+  "Andre Felipe Silva Torres"
 ];
 
 console.log(`Executando testes do ${grupo}`);
@@ -115,5 +115,68 @@ describe("Função solicitar cartão", () => {
     });
   });
   // ==========================================
-  
+    // 3. C. Análise da renda (André)
+  describe("C. Análise da renda", () => {
+    // 3-C.8 - Verificar a reprovação de um cliente adimplente com renda inferior a R$ 1.500.
+    test("deve reprovar cliente adimplente com renda inferior a R$ 1.500", () => {
+      consultarInadimplencia.mockReturnValue(false);
+
+      const resultado = solicitarCartao(
+        "John Lennon",
+        19,
+        "22233344455",
+        1499.99
+      );
+
+      expect(resultado).toEqual({
+        nome: "John Lennon",
+        modalidade: "Não aprovado",
+        limite: 0,
+        motivo: "Renda insuficiente"
+      });
+    });
+
+    // 3-C.9 - Verificar a aprovação da modalidade Padrão com renda exatamente igual a R$ 1.500.
+    test("deve aprovar modalidade Padrão com renda exatamente igual a R$ 1.500", () => {
+      consultarInadimplencia.mockReturnValue(false);
+
+      const resultado = solicitarCartao(
+        "Paul MacCartney",
+        19,
+        "33344455566",
+        1500
+      );
+
+      expect(resultado).toEqual({
+        nome: "Paul MacCartney",
+        modalidade: "Padrão",
+        limite: 1500,
+        motivo: "Solicitação aprovada"
+      });
+    });
+
+    // 3-C.10 - Verificar a aprovação da modalidade Padrão com renda de R$ 4.999,99.
+    test("deve aprovar modalidade Padrão com renda de R$ 4.999,99", () => {
+      consultarInadimplencia.mockReturnValue(false);
+
+      const resultado = solicitarCartao(
+        "George Harisson",
+        22,
+        "44455566677",
+        4999.99
+      );
+
+      expect(resultado).toEqual({
+        nome: "George Harisson",
+        modalidade: "Padrão",
+        limite: 1500,
+        motivo: "Solicitação aprovada"
+      });
+    });
+
+    // TODO (Alana): 3-C.11 - Verificar a aprovação da modalidade Premium com renda exatamente igual a R$ 5.000.
+    // TODO (Alana): 3-C.12 - Verificar a aprovação da modalidade Premium com renda superior a R$ 5.000.
+  });
+  // ==========================================
+  // TODO (próximo integrante): 3. D. Retorno da função (itens 13 e 14)
 });
