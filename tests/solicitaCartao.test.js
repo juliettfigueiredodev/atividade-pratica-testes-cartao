@@ -9,7 +9,8 @@ const grupo = "GRUPO 04";
 const integrantes = [
   "Juliett de Medeiros Correia Figueiredo",
   "Linderval Moura Matias",
-  "Andre Felipe Silva Torres"
+  "Andre Felipe Silva Torres",
+  "Alana Maria Brito Lucas"
 ];
 
 console.log(`Executando testes do ${grupo}`);
@@ -115,7 +116,7 @@ describe("Função solicitar cartão", () => {
     });
   });
   // ==========================================
-    // 3. C. Análise da renda (André)
+  // 3. C. Análise da renda (André)
   describe("C. Análise da renda", () => {
     // 3-C.8 - Verificar a reprovação de um cliente adimplente com renda inferior a R$ 1.500.
     test("deve reprovar cliente adimplente com renda inferior a R$ 1.500", () => {
@@ -174,8 +175,38 @@ describe("Função solicitar cartão", () => {
       });
     });
 
-    // TODO (Alana): 3-C.11 - Verificar a aprovação da modalidade Premium com renda exatamente igual a R$ 5.000.
-    // TODO (Alana): 3-C.12 - Verificar a aprovação da modalidade Premium com renda superior a R$ 5.000.
+    // 3-C.11 - Verificar a aprovação da modalidade Premium com renda exatamente igual a R$ 5.000.
+    test("deve aprovar modalidade Premium com renda exatamente igual a R$ 5.000", () => {
+      consultarInadimplencia.mockReturnValue(false);
+
+      const resultado = solicitarCartao(
+        "George Martin",
+        54,
+        "82467168920",
+        5000
+      );
+
+      expect(resultado).toEqual({
+        nome: "George Martin",
+        modalidade: "Premium",
+        limite: 10000,
+        motivo: "Solicitação aprovada"
+      });
+    });
+
+    // 3-C.12 - Verificar a aprovação da modalidade Premium com renda superior a R$ 5.000.
+    test("deve aprovar modalidade Premium com renda superior a R$ 5.000", () => {
+      consultarInadimplencia.mockReturnValue(false);
+
+      const resultado = solicitarCartao("Ringo Starr", 29, "12121212121", 8500);
+
+      expect(resultado).toEqual({
+        nome: "Ringo Starr",
+        modalidade: "Premium",
+        limite: 10000,
+        motivo: "Solicitação aprovada"
+      });
+    });
   });
   // ==========================================
   // TODO (próximo integrante): 3. D. Retorno da função (itens 13 e 14)
